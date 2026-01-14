@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>住宅営業AIアシスタント</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 住宅営業AIアシスタント</h1>
+            <p class="subtitle">商談で使える提案資料を自動生成</p>
+        </header>
+
+        <main>
+            <!-- 入力フォーム -->
+            <section id="input-section" class="card">
+                <h2>📝 顧客情報を入力</h2>
+                <form id="proposal-form">
+                    <div class="form-group">
+                        <label for="annual-income">年収（円）</label>
+                        <input type="number" id="annual-income" name="annual_income" required min="0" placeholder="例: 6000000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="savings">自己資金（円）</label>
+                        <input type="number" id="savings" name="savings" required min="0" placeholder="例: 5000000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loan-amount">借入希望額（円）</label>
+                        <input type="number" id="loan-amount" name="loan_amount" required min="0" placeholder="例: 30000000">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="interest-rate">金利（%）</label>
+                            <input type="number" id="interest-rate" name="interest_rate" required min="0" max="10" step="0.1" value="0.5" placeholder="例: 0.5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loan-period">返済年数</label>
+                            <input type="number" id="loan-period" name="loan_period" required min="1" max="50" value="35" placeholder="例: 35">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="current-rent">現在の家賃（円）</label>
+                        <input type="number" id="current-rent" name="current_rent" required min="0" placeholder="例: 80000">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adults">大人の人数</label>
+                            <input type="number" id="adults" name="adults" required min="1" max="10" value="2" placeholder="例: 2">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="children">子供の人数</label>
+                            <input type="number" id="children" name="children" required min="0" max="10" value="0" placeholder="例: 2">
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="children-ages-group" style="display: none;">
+                        <label for="children-ages">子供の年齢（カンマ区切り）</label>
+                        <input type="text" id="children-ages" name="children_ages" placeholder="例: 8,5">
+                        <small>複数の場合はカンマで区切ってください</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="competitor">検討している大手HM（任意）</label>
+                        <input type="text" id="competitor" name="competitor" placeholder="例: 大手ハウスメーカーA">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="concerns">お客様の不安（任意）</label>
+                        <textarea id="concerns" name="concerns" rows="3" placeholder="例: 耐震性と光熱費が心配"></textarea>
+                    </div>
+
+                    <button type="submit" id="generate-btn" class="btn-primary">
+                        <span id="btn-text">📊 提案資料を生成</span>
+                        <span id="btn-loading" class="loading" style="display: none;">生成中...</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- 出力結果 -->
+            <section id="output-section" class="card" style="display: none;">
+                <h2>📋 生成された提案資料</h2>
+                
+                <!-- ローン計算結果 -->
+                <div class="result-section">
+                    <h3>💰 ローン計算結果</h3>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="label">月々の返済額</span>
+                            <span class="value" id="monthly-payment">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">総返済額</span>
+                            <span class="value" id="total-payment">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">家賃との差額</span>
+                            <span class="value" id="rent-difference">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">年間の差額</span>
+                            <span class="value" id="rent-savings">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI生成コンテンツ -->
+                <div class="result-section">
+                    <h3>🏢 大手HMとの比較</h3>
+                    <div class="ai-content" id="comparison-content">
+                        <p class="loading-text">生成中...</p>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h3>✨ この家族の未来ストーリー</h3>
+                    <div class="ai-content" id="future-story-content">
+                        <p class="loading-text">生成中...</p>
+                    </div>
+                </div>
+
+                <button type="button" id="back-btn" class="btn-secondary">新しい提案を生成</button>
+            </section>
+
+            <!-- エラーメッセージ -->
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </main>
+
+        <footer>
+            <p>© 2026 住宅営業AIアシスタント - 個人情報は保存されません</p>
+        </footer>
+    </div>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>
+

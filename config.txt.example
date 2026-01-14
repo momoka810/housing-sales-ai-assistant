@@ -1,0 +1,16 @@
+# OpenAI API設定（必須）
+OPENAI_API_KEY=your_openai_api_key_here
+
+# アプリケーション設定（任意）
+FLASK_ENV=development
+FLASK_DEBUG=True
+PORT=5050
+
+# セキュリティ設定（任意）
+SECRET_KEY=your_secret_key_here
+
+# OpenAIモデル設定（任意）
+# デフォルトは gpt-3.5-turbo
+# gpt-4 を使用する場合は以下の行のコメントを外してください
+# OPENAI_MODEL=gpt-4
+
